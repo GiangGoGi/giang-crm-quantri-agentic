@@ -1,0 +1,1866 @@
+{
+ "lay": "2026-12-23",
+ "agent": [
+  {
+   "k": "assistant",
+   "ten": "Ngân Nguyệt",
+   "mo": "Trợ lý tổng điều phối của CEO: giao việc ngay cho các agent, xem/can thiệp mọi tác vụ, báo cáo trong 1 khung chat",
+   "buoc": 0,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "system.read",
+    "agents.dispatch",
+    "tasks.control",
+    "approvals.decide",
+    "ads.control",
+    "creative.start",
+    "chat.reply"
+   ],
+   "ns": 2000000
+  },
+  {
+   "k": "dna_intake",
+   "ten": "DNA Agent",
+   "mo": "Trích xuất DNA thương hiệu, đánh dấu thiếu & mâu thuẫn",
+   "buoc": 1,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "knowledge.read",
+    "knowledge.write",
+    "doc.parse"
+   ],
+   "ns": 300000
+  },
+  {
+   "k": "brief",
+   "ten": "Brief Agent",
+   "mo": "Chuẩn hóa mục tiêu thành KPI đo được, đánh giá khả thi",
+   "buoc": 1,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "knowledge.read"
+   ],
+   "ns": 300000
+  },
+  {
+   "k": "market_research",
+   "ten": "Research Agent",
+   "mo": "Nghiên cứu thị trường, đối thủ, insight khách hàng",
+   "buoc": 2,
+   "tu": "L0",
+   "tang": "large",
+   "model": "claude-opus-5-5",
+   "cc": [
+    "web.search",
+    "web.fetch",
+    "ads_library.search",
+    "metrics.read"
+   ],
+   "ns": 600000
+  },
+  {
+   "k": "strategy",
+   "ten": "Strategy Agent",
+   "mo": "Định vị, phễu, phân bổ kênh & ngân sách, kế hoạch nội dung",
+   "buoc": 3,
+   "tu": "L1",
+   "tang": "large",
+   "model": "claude-opus-5-5",
+   "cc": [
+    "knowledge.read",
+    "metrics.read",
+    "lesson.search"
+   ],
+   "ns": 1200000
+  },
+  {
+   "k": "content",
+   "ten": "Content Agent",
+   "mo": "Viết bài đa kênh kèm biến thể A/B",
+   "buoc": 4,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "knowledge.search",
+    "exemplar.search",
+    "cms.draft"
+   ],
+   "ns": 2000000
+  },
+  {
+   "k": "video_script",
+   "ten": "Video Agent",
+   "mo": "Kịch bản video ngắn TikTok/Reels",
+   "buoc": 4,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "knowledge.search",
+    "exemplar.search"
+   ],
+   "ns": 500000
+  },
+  {
+   "k": "seo_web",
+   "ten": "SEO Agent",
+   "mo": "Bài blog chuẩn SEO, tạo nháp CMS · R&D 7 nhóm từ khoá, đề xuất 2-5 bài/ngày, báo cáo thứ hạng, spy đối thủ",
+   "buoc": 4,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "knowledge.search",
+    "cms.draft"
+   ],
+   "ns": 500000
+  },
+  {
+   "k": "creative",
+   "ten": "Creative Agent",
+   "mo": "Sản xuất video trên Google Flow (qua Chrome), hậu kỳ, đăng nháp kênh",
+   "buoc": 4,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "flow.chrome",
+    "ffmpeg",
+    "asset.store",
+    "publish.draft"
+   ],
+   "ns": 3000000
+  },
+  {
+   "k": "video_editor",
+   "ten": "Edit Video Agent",
+   "mo": "Edit video bằng code Remotion từ video của Sếp hoặc video Flow, theo skill edit Sếp tải lên; nhận lệnh chat để chỉnh",
+   "buoc": 4,
+   "tu": "L1",
+   "tang": "medium",
+   "model": "claude-sonnet-5-5",
+   "cc": [
+    "remotion",
+    "ffmpeg",
+    "whisper",
+    "asset.store",
+    "publish.draft"
+   ],
+   "ns": 3000000
+  },
+  {
+   "k": "publishing",
+   "ten": "Publishing Agent",
+   "mo": "Đăng bài theo lịch, xác minh sau đăng",
+   "buoc": 5,
+   "tu": "L1",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "publish.schedule",
+    "publish.post",
+    "comment.moderate"
+   ],
+   "ns": 100000
+  },
+  {
+   "k": "post_scanner",
+   "ten": "Post Scanner",
+   "mo": "Quét bài, phân loại bình luận, chấm điểm bài",
+   "buoc": 6,
+   "tu": "L2",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "posts.fetch",
+    "metrics.read",
+    "comment.classify"
+   ],
+   "ns": 100000
+  },
+  {
+   "k": "ads",
+   "ten": "Ads Agent",
+   "mo": "Đề xuất ads từ bài, áp rule, đổi ngân sách trong trần",
+   "buoc": 6,
+   "tu": "L1",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "ads.list",
+    "ads.update_status",
+    "ads.update_budget",
+    "ads.create_from_post"
+   ],
+   "ns": 200000
+  },
+  {
+   "k": "analytics",
+   "ten": "Analytics Agent",
+   "mo": "Tổng hợp chỉ số, báo cáo sáng, cảnh báo",
+   "buoc": 7,
+   "tu": "L2",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "metrics.read",
+    "report.write",
+    "alert.send"
+   ],
+   "ns": 200000
+  },
+  {
+   "k": "chat",
+   "ten": "Chat Agent",
+   "mo": "Trả lời khách 24/7 theo kho tri thức, chấm lead, chuyển sales",
+   "buoc": 8,
+   "tu": "L2",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "kb.search",
+    "conversation.reply",
+    "order.draft",
+    "handoff"
+   ],
+   "ns": 1000000
+  },
+  {
+   "k": "follow_up",
+   "ten": "Follow-up Agent",
+   "mo": "Chăm sóc lại theo mốc, đúng chính sách kênh",
+   "buoc": 8,
+   "tu": "L2",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "conversation.reply"
+   ],
+   "ns": 300000
+  },
+  {
+   "k": "feedback",
+   "ten": "Feedback Agent",
+   "mo": "Rút bài học, đề xuất thay đổi có bằng chứng",
+   "buoc": 9,
+   "tu": "L0",
+   "tang": "large",
+   "model": "claude-opus-5-5",
+   "cc": [
+    "metrics.read",
+    "lesson.write",
+    "proposal.create"
+   ],
+   "ns": 300000
+  },
+  {
+   "k": "review",
+   "ten": "Review Agent",
+   "mo": "Kiểm tất định + Jev chấm tiêu chí + escalate",
+   "buoc": 9,
+   "tu": "L2",
+   "tang": "small",
+   "model": "claude-haiku-5-5",
+   "cc": [
+    "eval.run",
+    "rubric.apply"
+   ],
+   "ns": 300000
+  }
+ ],
+ "nhom": [
+  {
+   "k": "dna",
+   "ten": "DNA & Mục tiêu",
+   "mo": "Nạp tri thức · Chuẩn hóa yêu cầu",
+   "agent": [
+    "dna_intake",
+    "brief"
+   ],
+   "viec": [],
+   "tu": "L1"
+  },
+  {
+   "k": "research",
+   "ten": "Nghiên cứu thị trường",
+   "mo": "Khách hàng · Đối thủ · Insight",
+   "agent": [
+    "market_research"
+   ],
+   "viec": [],
+   "tu": "L0"
+  },
+  {
+   "k": "strategy",
+   "ten": "Chiến lược & Kế hoạch",
+   "mo": "Định vị · Phễu · Lịch nội dung",
+   "agent": [
+    "strategy"
+   ],
+   "viec": [],
+   "tu": "L1"
+  },
+  {
+   "k": "content",
+   "ten": "Content · Video · SEO",
+   "mo": "Bài viết · Kịch bản · Nội dung web",
+   "agent": [
+    "content",
+    "video_script",
+    "seo_web"
+   ],
+   "viec": [],
+   "tu": "L1"
+  },
+  {
+   "k": "media",
+   "ten": "Thiết kế & Media",
+   "mo": "Video Flow · Edit video AI · Bản nháp",
+   "agent": [
+    "creative",
+    "video_editor"
+   ],
+   "viec": [
+    "creative.flow",
+    "creative.edit",
+    "publish.draft"
+   ],
+   "tu": "L1"
+  },
+  {
+   "k": "publish",
+   "ten": "Xuất bản đa kênh",
+   "mo": "Lên lịch · Đăng bài · Xác minh",
+   "agent": [
+    "publishing"
+   ],
+   "viec": [
+    "publish.schedule",
+    "publish.run"
+   ],
+   "tu": "L1"
+  },
+  {
+   "k": "scan",
+   "ten": "Quét & Chấm điểm bài",
+   "mo": "Theo dõi bài · Chọn bài tiềm năng",
+   "agent": [
+    "post_scanner"
+   ],
+   "viec": [
+    "posts.snapshot"
+   ],
+   "tu": "L2"
+  },
+  {
+   "k": "ads",
+   "ten": "Quảng cáo đa nền tảng",
+   "mo": "Meta · TikTok · Google Ads",
+   "agent": [
+    "ads"
+   ],
+   "viec": [
+    "candidate.publish",
+    "action.execute",
+    "rules.evaluate",
+    "metrics.sync.ads",
+    "automations.tick",
+    "ads.weekly_report"
+   ],
+   "tu": "L1"
+  },
+  {
+   "k": "analytics",
+   "ten": "Phân tích & Đo lường",
+   "mo": "Bài → Ads → Hội thoại → Đơn",
+   "agent": [
+    "analytics"
+   ],
+   "viec": [
+    "report.daily"
+   ],
+   "tu": "L2"
+  },
+  {
+   "k": "chat",
+   "ten": "Chat & Chăm sóc khách",
+   "mo": "Tư vấn · Follow-up · Chuyển người",
+   "agent": [
+    "chat",
+    "follow_up"
+   ],
+   "viec": [
+    "chat.ingest",
+    "chat.followup",
+    "zalo.sync"
+   ],
+   "tu": "L2"
+  },
+  {
+   "k": "learn",
+   "ten": "Học & Cải tiến",
+   "mo": "Bài học · Thử nghiệm · Đề xuất",
+   "agent": [
+    "feedback"
+   ],
+   "viec": [
+    "learn.daily"
+   ],
+   "tu": "L0"
+  },
+  {
+   "k": "review",
+   "ten": "Kiểm duyệt chất lượng",
+   "mo": "Chấm điểm · Trả sửa · Chặn lỗi",
+   "agent": [
+    "review"
+   ],
+   "viec": [],
+   "tu": "L2"
+  }
+ ],
+ "skill": [
+  {
+   "k": "giang-dna",
+   "nhom": "DNA & luật phòng",
+   "loai": "dna",
+   "mo": "DNA thương hiệu và định danh doanh nghiệp cho GIANG GROUP, GIANG Academy và nhân hiệu Giang (Giang Kinh Doanh), kèm chiến lược hệ kênh AI tự động (kê…",
+   "kb": 33
+  },
+  {
+   "k": "phong-marketing",
+   "nhom": "DNA & luật phòng",
+   "loai": "dna",
+   "mo": "Trưởng phòng Marketing AI của GIANG Group (chạy theo DNA GIANG) — điều phối đội 8 nhân viên AI (subagent mkt-*) chạy trọn 1 chiến dịch từ nghiên cứu…",
+   "kb": 5
+  },
+  {
+   "k": "mkt-video",
+   "nhom": "Biên kịch Video",
+   "loai": "persona",
+   "mo": "Biên kịch Video ngắn của Phòng Marketing AI GIANG. Dùng khi cần ý tưởng + kịch bản TikTok/Reels/Shorts, hook mở đầu, phân tích video viral cho sản ph…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-chien-luoc",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "persona",
+   "mo": "Chuyên viên Chiến lược & Kế hoạch của Phòng Marketing AI GIANG. Dùng khi cần lên kế hoạch marketing/chiến dịch, chọn angle, phân bổ ngân sách, đặt KP…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-content",
+   "nhom": "Content Writer",
+   "loai": "persona",
+   "mo": "Content Writer của Phòng Marketing AI GIANG. Dùng khi cần viết bài Facebook, caption đa kênh, email, landing copy cho sản phẩm GIANG (khóa AI, Autovi…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-kiem-duyet",
+   "nhom": "Kiểm duyệt",
+   "loai": "persona",
+   "mo": "Kiểm duyệt chất lượng (QA) của Phòng Marketing AI GIANG. Dùng để chấm điểm bài viết, kịch bản video, mẫu quảng cáo trước khi đăng; loại dấu vết AI; k…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-nghien-cuu",
+   "nhom": "Nghiên cứu & Insight",
+   "loai": "persona",
+   "mo": "Nhân viên Nghiên cứu thị trường & Insight của Phòng Marketing AI GIANG. Dùng khi cần phân tích đối thủ (đào tạo AI/marketing, tool video AI, coaching…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-phan-tich",
+   "nhom": "Phân tích dữ liệu",
+   "loai": "persona",
+   "mo": "Chuyên viên Phân tích dữ liệu Marketing của Phòng Marketing AI GIANG. Dùng khi cần đọc số liệu CRM (lead theo nguồn, chất lượng lead, hiệu quả ads, d…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-ads",
+   "nhom": "Quảng cáo",
+   "loai": "persona",
+   "mo": "Chuyên viên Quảng cáo (Meta/Facebook Ads) của Phòng Marketing AI GIANG. Dùng khi cần soạn bộ quảng cáo, setup Campaign/AdSet/Ad, phân tích CPL/CTR/RO…",
+   "kb": 1
+  },
+  {
+   "k": "mkt-seo",
+   "nhom": "SEO",
+   "loai": "persona",
+   "mo": "Chuyên viên SEO của Phòng Marketing AI GIANG. Dùng khi cần nghiên cứu từ khóa, meta, outline/bài blog chuẩn SEO cho giang.example.com, chấm điểm bài…",
+   "kb": 1
+  },
+  {
+   "k": "autovis-script",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Viết kịch bản video ngắn dưới 60 giây để seed/demo công cụ AI Autovis (autovis.ai) cho kênh affiliate TikTok/Reels/Shorts. Output 3 biến thể A/B/C th…",
+   "kb": 21
+  },
+  {
+   "k": "content-creator-dao-ly",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Sinh ý tưởng và hook 0–3 giây cho video ngắn chủ đề đạo lý – gia đình (TikTok, Reels, YouTube Shorts, video Facebook). Dùng skill này BẤT CỨ KHI NÀO…",
+   "kb": 7
+  },
+  {
+   "k": "ecom-ai-video-creator",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Workflow tạo video marketing hoàn chỉnh bằng AI cho TMĐT. Dùng khi cần: \"tạo video bán hàng\", \"video TikTok\", \"video Reels\", \"video ads\", \"video sản…",
+   "kb": 51
+  },
+  {
+   "k": "facebook-viral-script-factory",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Phân tích fanpage Facebook để decode DNA viral vs flop, sản xuất kịch bản video + Google Flow/Veo3 prompts, rồi tự động mở Chrome submit vào Google F…",
+   "kb": 5
+  },
+  {
+   "k": "fape-video-script",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video TikTok/Reels/Shorts bán hàng theo công thức F×A×P×E (Frame hook × Authentic background × Prop văn hóa × Energy). Output là BẢNG 4…",
+   "kb": 7
+  },
+  {
+   "k": "fb-reels-topic-generator",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Gợi ý chủ đề Reels kiếm tiền trên Facebook chi tiết và đầy đủ cho bất kỳ ngành nào. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn tìm ý tưởng Reels F…",
+   "kb": 13
+  },
+  {
+   "k": "giang-cafe-lai-xe-dao-ly-video",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Chuẩn video nhân bản kênh mẫu Giang Cafe ([ĐIỀN: link kênh], 40 video, 19 video trên 200K lượt xem): đạo lý đối nhân xử thế và anh em ruột thịt, Gian…",
+   "kb": 46
+  },
+  {
+   "k": "giang-daily-dao-ly-video",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Công thức video đạo lý vợ chồng, mẹ chồng nàng dâu, tiền trong nhà theo kênh mẫu Giang Daily, dùng cho kênh Giang Life (công thức thứ hai, xoay vòng…",
+   "kb": 10
+  },
+  {
+   "k": "giang-dao-kinh-doanh-video",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Chuẩn video kênh Giang Daily (đạo lý kinh doanh và trưởng thành): Giang (@me) nói thẳng một nguyên tắc về tiền, bán hàng, cái tôi, quyết định, trong…",
+   "kb": 14
+  },
+  {
+   "k": "giang-life-dao-ly-video",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Chuẩn video kênh Giang Life: đạo lý hôn nhân gia đình, Giang (@me) vừa đi bộ vừa nói góc selfie, 3 cảnh liền mạch 24 giây, phụ đề karaoke. Học từ kên…",
+   "kb": 12
+  },
+  {
+   "k": "hon-nhan-dao-ly-script",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video ngắn viral (TikTok/Reels/Shorts 15–25 giây) chủ đề đạo lý hôn nhân, gia đình, phụ nữ theo công thức \"Người Đàn Ông Trong Xe Nói Sự…",
+   "kb": 10
+  },
+  {
+   "k": "hook-3-kenh-ai",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo HOOK + content mở đầu viral (caption, mở bài cho video TikTok/Reels/Shorts/Facebook) cho 3 kênh AI: (1) THƯ VIỆN AI - kênh tổng hợp prompt đa ngà…",
+   "kb": 16
+  },
+  {
+   "k": "kich-ban-card-ai",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video Reels/TikTok/Shorts dạng TEXT-CARD FACELESS về AI (phong cách \"Hoàng Anh AI 5 Phút\" / \"AI Ứng Dụng\"): không người nói, chỉ card ch…",
+   "kb": 12
+  },
+  {
+   "k": "nguoi-que-ai-prompt",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video người que (stick figure) TikTok/Reels 15-30 giây triết lý nhân sinh — phong cách Đắc Nhân Tâm — KÈM prompt tiếng Anh sẵn dùng cho…",
+   "kb": 81
+  },
+  {
+   "k": "phan-tich-video-viral",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Phân tích video viral — rút công thức hook/cấu trúc/âm thanh/cảm xúc — sinh Veo 3 storyboard. Input: transcript, mô tả, hoặc kết quả từ Gemini. Claud…",
+   "kb": 16
+  },
+  {
+   "k": "video-viral-dao-ly-trung-quoc",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video talking-head \"đạo lý\" dài hơi (30s-6 phút) theo công thức viral: HOOK loss-aversion + số liệu sốc, REFRAME bằng khung uy tín có sẵ…",
+   "kb": 10
+  },
+  {
+   "k": "viral-ai-script",
+   "nhom": "Biên kịch Video",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video ngắn viral (TikTok/Reels/Shorts) về chủ đề AI và công nghệ theo framework 6 cột chuyên nghiệp: Thời gian | Phase | Voice | Screen…",
+   "kb": 6
+  },
+  {
+   "k": "chien-luoc-content-doanh-nghiep",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "skill",
+   "mo": "Chiến lược content doanh nghiệp — dựng chiến lược content trọn gói. INPUT là bảng nạp thông tin doanh nghiệp 3 cấp độ (8, 24 hoặc 48 câu) để khách tự…",
+   "kb": 22
+  },
+  {
+   "k": "content-marketing-planner",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "skill",
+   "mo": "Lập Kế hoạch Content Marketing cá nhân hóa cho mọi ngành, xuất file Excel giữ nguyên 100% bố cục chuẩn: Chân dung KH, Định hướng, Pillar + Content An…",
+   "kb": 46
+  },
+  {
+   "k": "digital-plan-dao-tao",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "skill",
+   "mo": "Tạo file Excel kế hoạch Digital Marketing hàng tháng cho doanh nghiệp đào tạo AI/Online. Skill này tạo ra bộ kế hoạch hoàn chỉnh theo đúng cấu trúc c…",
+   "kb": 18
+  },
+  {
+   "k": "kpi-okr-master",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "skill",
+   "mo": "Thiết kế hệ thống KPI và OKR chuyên nghiệp cho tất cả cấp vị trí trong doanh nghiệp — từ CEO đến nhân viên. Skill này xây dựng bộ chỉ tiêu đo lường h…",
+   "kb": 4
+  },
+  {
+   "k": "marketing-plan",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "skill",
+   "mo": "When the user needs a comprehensive marketing plan for a client, a company they advise, or their own product. Also use when the user mentions \"market…",
+   "kb": 20
+  },
+  {
+   "k": "mkt-workflow",
+   "nhom": "Chiến lược & Kế hoạch",
+   "loai": "skill",
+   "mo": "Quy trình làm việc chuẩn của phòng Marketing (MKT) — hướng dẫn từng bước vận hành đội MKT bao gồm họp đặt mục tiêu, lên kế hoạch MKT, lên kế hoạch qu…",
+   "kb": 8
+  },
+  {
+   "k": "follow-up-sequence-abs",
+   "nhom": "Chăm sóc lead",
+   "loai": "skill",
+   "mo": "Thiết kế chuỗi theo đuổi (follow-up) đa kênh cho lead khóa AI Business System (aibusinesssystem.giang.example.com) của Giang / GIANG Academy. Khóa of…",
+   "kb": 11
+  },
+  {
+   "k": "ai-content-planner",
+   "nhom": "Content Writer",
+   "loai": "skill",
+   "mo": "Lập kế hoạch nội dung chiến lược cho Fanpage AI theo framework 7 Trụ Cột của Giang - AI Mastery Hub. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn: -…",
+   "kb": 9
+  },
+  {
+   "k": "ceo-ai-fb-post",
+   "nhom": "Content Writer",
+   "loai": "skill",
+   "mo": "Viết bài Facebook 250–450 từ nhắm vào insight CEO/chủ doanh nghiệp Việt Nam về việc cần học AI. Bài có tính chuyển đổi cao, không quảng cáo lộ liễu,…",
+   "kb": 8
+  },
+  {
+   "k": "giang-landing-builder",
+   "nhom": "Content Writer",
+   "loai": "skill",
+   "mo": "Dựng landing page/mockup giao diện thật (file HTML hoàn chỉnh, có thể mở xem ngay) theo phong cách hiện đại chuẩn Apple/Stripe cho các sản phẩm của G…",
+   "kb": 2
+  },
+  {
+   "k": "prompt-card-carousel",
+   "nhom": "Content Writer",
+   "loai": "skill",
+   "mo": "Tạo bộ ảnh carousel \"thẻ prompt AI\" theo phong cách thương hiệu Giang / Scale Mentor — 1 ảnh bìa hook (nền navy, viền vàng, chữ trắng-vàng xen kẽ) +…",
+   "kb": 9
+  },
+  {
+   "k": "social-content",
+   "nhom": "Content Writer",
+   "loai": "skill",
+   "mo": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other plat…",
+   "kb": 24
+  },
+  {
+   "k": "dung-video-tho",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng video từ VIDEO THÔ (clip quay điện thoại, người nói vào máy, nhiều clip rời) bằng Claude Opus 5.5 + HyperFrames (mã nguồn mở, miễn phí cả thương…",
+   "kb": 6
+  },
+  {
+   "k": "news-to-video",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Biến 1 link bài viết tin tức thành video dọc 9:16 hoàn chỉnh bằng Remotion - tự fetch nội dung + ảnh trong bài + màu thương hiệu website, viết script…",
+   "kb": 10
+  },
+  {
+   "k": "remotion-best-practices",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Best practices for Remotion - Video creation in React",
+   "kb": 104
+  },
+  {
+   "k": "tro-ly-edit-video",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Trợ lý dựng video dọc tiếng Việt cho TikTok/Reels/Shorts trên Mac. Nhận một hoặc nhiều file quay thô, tự nhận dạng giọng nói, cắt khoảng lặng theo nă…",
+   "kb": 25
+  },
+  {
+   "k": "video-ai-caption-neon",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng và render ra file MP4 hoàn chỉnh cho video talking-head dọc 9:16 phong cách \"AI Caption Neon\" — tách người khỏi nền rồi phủ gradient tím hoặc hồ…",
+   "kb": 26
+  },
+  {
+   "k": "video-edit-ai-hype-cam",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng video talking-head ngang 16:9 (hoặc dọc) theo phong cách 'AI HYPE CAM' — tái tạo 1:1 video mẫu 'Video này được edit 100% bởi AI': cắt lặng tuyệt…",
+   "kb": 1130
+  },
+  {
+   "k": "video-edit-ai-keynote",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng và RENDER RA FILE MP4 hoàn chỉnh cho video talking-head dọc 9:16 theo phong cách \"AI Dark Keynote\" — nền đen ấm có lưới mờ và quầng vàng, mặt ng…",
+   "kb": 26
+  },
+  {
+   "k": "video-edit-ai-tutorial-bubble",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng video dọc 9:16 (Reels/TikTok/Shorts) kiểu 'hướng dẫn AI' như video mẫu '3 mã lệnh ép ChatGPT viết như người thật': nền lưới đỏ-cam-vàng, mặt ngư…",
+   "kb": 1147
+  },
+  {
+   "k": "video-edit-kinetic-broll",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng video talking-head 9:16 kiểu Before/After: phụ đề từng từ nhiều cỡ, thẻ chân dung, cảnh nền đen cung tròn đỏ, hình thoi, ảnh chèn, cú trầm tại đ…",
+   "kb": 5
+  },
+  {
+   "k": "video-edit-minimal-luxury",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng và RENDER RA FILE MP4 hoàn chỉnh cho video talking-head dọc 9:16 theo phong cách \\\"Minimal Luxury\\\" (kiểu edit Iman Gadzhi cho short-form): TỰ T…",
+   "kb": 37
+  },
+  {
+   "k": "video-edit-reel-repo",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Dựng reel dọc 9:16 chia sẻ tool AI / repo GitHub / gói câu lệnh / mẹo theo phong cách video mẫu Mem0/CrewAI — người dẫn (clip Google Flow nhân vật @m…",
+   "kb": 18
+  },
+  {
+   "k": "viral-video-editor",
+   "nhom": "Edit video AI (Remotion / HyperFrames)",
+   "loai": "skill",
+   "mo": "Phân tích, biên tập và tạo video ngắn dọc hấp dẫn từ footage hoặc lời thoại, với hook, nhịp cắt, caption động, B-roll, motion graphics, sound design…",
+   "kb": 17
+  },
+  {
+   "k": "copywriting",
+   "nhom": "Email marketing",
+   "loai": "skill",
+   "mo": "Conversion copywriting formulas, headline templates, email copy patterns, landing page structures, CTA optimization, and writing style extraction. Ac…",
+   "kb": 62
+  },
+  {
+   "k": "email-marketing",
+   "nhom": "Email marketing",
+   "loai": "skill",
+   "mo": "Viết email marketing tiếng Việt cho chuỗi tự động và chiến dịch (kênh Email của Agentic AI, gửi qua Resend): tiêu đề mở cao mà không câu kéo, prehead…",
+   "kb": 1
+  },
+  {
+   "k": "ai-script-scorer",
+   "nhom": "Kiểm duyệt",
+   "loai": "skill",
+   "mo": "Chấm điểm kịch bản video ngắn TikTok/Reels/Shorts (15–60s) về AI và công nghệ. Xuất báo cáo ĐẦY ĐỦ: bảng điểm 10 tiêu chí + phân tích sâu từng điểm y…",
+   "kb": 15
+  },
+  {
+   "k": "cham-diem-noi-dung",
+   "nhom": "Kiểm duyệt",
+   "loai": "skill",
+   "mo": "Chấm điểm chuyên dụng cho kịch bản video và video Lê Nga — output của skill le-nga-content-system — với trọng tâm là HIỆU QUẢ CHUYỂN ĐỔI BÁN HÀNG (50…",
+   "kb": 8
+  },
+  {
+   "k": "content-scorer-social",
+   "nhom": "Kiểm duyệt",
+   "loai": "skill",
+   "mo": "Chấm điểm content social media (video Reels/TikTok, bài đăng text, script) theo bộ tiêu chuẩn kiểm duyệt chuyên nghiệp gồm 7 hạng mục (HOOK, VISUAL,…",
+   "kb": 6
+  },
+  {
+   "k": "humanizer",
+   "nhom": "Kiểm duyệt",
+   "loai": "skill",
+   "mo": "Rewrite AI-sounding text so it reads naturally without changing what it says. Use when editing or reviewing prose for inflated claims, sales language…",
+   "kb": 29
+  },
+  {
+   "k": "remove-ai-marks",
+   "nhom": "Kiểm duyệt",
+   "loai": "skill",
+   "mo": "Remove multi-vendor AI provenance marks: invisible Unicode (Layer A), statistical text watermarks via rewrite (Layer B, always offer), and C2PA/EXIF/…",
+   "kb": 18
+  },
+  {
+   "k": "viral-content-scorer",
+   "nhom": "Kiểm duyệt",
+   "loai": "skill",
+   "mo": "Chấm điểm và tối ưu content viral đa nền tảng (TikTok, Facebook, Instagram Reels, YouTube Shorts, YouTube dài) theo bộ tiêu chí chuẩn. Dùng skill này…",
+   "kb": 10
+  },
+  {
+   "k": "competitor-alternatives",
+   "nhom": "Nghiên cứu & Insight",
+   "loai": "skill",
+   "mo": "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative p…",
+   "kb": 22
+  },
+  {
+   "k": "marketing-psychology",
+   "nhom": "Nghiên cứu & Insight",
+   "loai": "skill",
+   "mo": "When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when the user mentions 'psychology…",
+   "kb": 8
+  },
+  {
+   "k": "marketing-research",
+   "nhom": "Nghiên cứu & Insight",
+   "loai": "skill",
+   "mo": "Research market trends, competitors, audience insights, and marketing best practices. Use before marketing-planning for data-driven strategy.",
+   "kb": 4
+  },
+  {
+   "k": "business-dashboard",
+   "nhom": "Phân tích dữ liệu",
+   "loai": "skill",
+   "mo": "Tổng hợp KPI toàn công ty từ báo cáo của các phòng ban thành dashboard CEO/Ban lãnh đạo. Skill này nhận dữ liệu thô từ nhiều phòng (Marketing, Kinh d…",
+   "kb": 2
+  },
+  {
+   "k": "fb-post-stats",
+   "nhom": "Phân tích dữ liệu",
+   "loai": "skill",
+   "mo": "Thu thập thống kê bài viết Facebook (Fanpage & trang cá nhân) qua trình duyệt Chrome, xuất file Excel (.xlsx) với đầy đủ chỉ số: Like, Comment, Share…",
+   "kb": 8
+  },
+  {
+   "k": "lead-scoring-system",
+   "nhom": "Phân tích dữ liệu",
+   "loai": "skill",
+   "mo": "Hệ thống chấm điểm hành vi khách hàng tiềm năng (lead scoring) cho công ty đào tạo AI, thang 100 điểm theo 3 cấu phần — Khớp hồ sơ (40đ), Hành vi tươ…",
+   "kb": 5
+  },
+  {
+   "k": "facebook-ads-expert",
+   "nhom": "Quảng cáo",
+   "loai": "skill",
+   "mo": "Chuyên gia Facebook Ads B2C — phân tích hiệu suất chiến dịch, cài đặt kỹ thuật Campaign/AdSet/Ad chuẩn, và tạo báo cáo tối ưu chuyên nghiệp cho sản p…",
+   "kb": 21
+  },
+  {
+   "k": "toiuuquangcao",
+   "nhom": "Quảng cáo",
+   "loai": "skill",
+   "mo": "Tự động tạo báo cáo hiệu suất quảng cáo Meta Ads theo tuần từ API trực tiếp. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn: tạo báo cáo ads tuần, so…",
+   "kb": 13
+  },
+  {
+   "k": "giang-blog-ai",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Chuẩn bài blog giang-mentor.example.com (chuyên mục Tin tức): tin tức AI có nguồn kèm góc nhìn của Mentor Giang, và bài kiến thức ứng dụng AI cho CEO…",
+   "kb": 6
+  },
+  {
+   "k": "giang-seo-workflow",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Quy trình viết blog SEO tương tác 10 bước cho GIANG Academy / giang.example.com. Người dùng DÁN TỪ KHÓA, Claude dẫn dắt qua 10 bước phân tích, lên ou…",
+   "kb": 13
+  },
+  {
+   "k": "giang-seo-writer",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Chuyên gia Viết Blog chuẩn SEO độc quyền cho thương hiệu Giang Kinh Doanh. Kỹ năng này biến dữ liệu thô, ý tưởng rời rạc hoặc tài liệu marketing thàn…",
+   "kb": 44
+  },
+  {
+   "k": "giang-vn-blog-ai",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Chuẩn bài blog giang.example.com (chuyên mục Tin tức và Sự kiện của GIANG Academy): blog kiến thức ứng dụng AI cho doanh nghiệp và tin tức AI đáng ch…",
+   "kb": 7
+  },
+  {
+   "k": "seo-blog-workflow",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Quy trình viết blog SEO tương tác 10 bước cho Giang Kinh Doanh. Người dùng DÁN TỪ KHÓA, Claude dẫn dắt: phân tích keyword → LSI → 15 tiêu đề → 5 outl…",
+   "kb": 12
+  },
+  {
+   "k": "seo-content-evaluator",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Đánh giá toàn diện bài viết SEO web theo nhiều bộ tiêu chí chuyên nghiệp. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn: - Đánh giá, chấm điểm, revie…",
+   "kb": 9
+  },
+  {
+   "k": "seo-geo-da-nganh",
+   "nhom": "SEO",
+   "loai": "skill",
+   "mo": "Chuẩn viết và chấm bài blog SEO + GEO cho website mọi ngành (bán lẻ, dịch vụ, đào tạo, B2B, y tế, F&B…) để vừa lên top Google vừa được Google AI Over…",
+   "kb": 11
+  },
+  {
+   "k": "bac-si-baby-veo3",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video hoạt hình Bác Sĩ Baby AI bằng Veo 3 — mascot bác sĩ nhi chibi dễ thương dạy mẹ bỉm Việt 25-35 cách chăm sóc em bé đúng khoa học, t…",
+   "kb": 65
+  },
+  {
+   "k": "flow-anh-chan-dung-cu-dong",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa 1 ảnh chân dung rõ mặt + người trong ảnh nói gì / cảm xúc thế nào (tuỳ chọn câu thoại) → Claude tự làm trên Google Flow bằng chế độ tạ…",
+   "kb": 5
+  },
+  {
+   "k": "flow-cinematic-short-film",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo phim ngắn tự động trên Google Flow bằng công cụ Cinematic Short Film Studio: từ ảnh nhân vật/bối cảnh/đạo cụ + chủ đề → kịch bản, storyboard, vid…",
+   "kb": 5
+  },
+  {
+   "k": "flow-cooking-director-video",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo video review/nấu ăn hoàn chỉnh bằng công cụ Flow Cooking Director v2 trên Google Flow (Veo 3): nhập ảnh + kịch bản viral, duyệt storyboard, kiểm…",
+   "kb": 6
+  },
+  {
+   "k": "flow-koc-thoi-trang-nu",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa ảnh sản phẩm thời trang nữ (+ ảnh KOC/người mẫu, ảnh bối cảnh nếu có) và thông tin sản phẩm trong Claude → Claude tự chạy công cụ \"KOC…",
+   "kb": 7
+  },
+  {
+   "k": "flow-nguoi-dan-me",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo clip người dẫn nói đúng từng câu thoại bằng Google Flow với hình đại diện \\\"Me\\\" (mặt + giọng người dẫn đã quét sẵn trên Flow, gọi bằng @me) — mỗ…",
+   "kb": 3
+  },
+  {
+   "k": "flow-nguoi-que-so-sanh",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa 2 (hoặc nhiều) sản phẩm cần so sánh + ảnh trong Claude → Claude tự chạy công cụ \"Storyboard Studio VN\" trên Google Flow với nhân vật n…",
+   "kb": 7
+  },
+  {
+   "k": "flow-review-do-an-vat",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa thông tin sản phẩm trong Claude → Claude tự chạy công cụ \"Review Đồ Ăn Vặt AI V6\" trên Google Flow (cấu hình → khung chủ → kịch bản →…",
+   "kb": 7
+  },
+  {
+   "k": "flow-review-gia-dung",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa ảnh đồ gia dụng (1–3 ảnh) + thông tin sản phẩm, thương hiệu, ưu đãi trong Claude → Claude tự chạy công cụ \"TOOL REVIEW GIA DỤNG\" trên…",
+   "kb": 6
+  },
+  {
+   "k": "flow-review-nha-hang-shop",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa ảnh mặt tiền + không gian của nhà hàng / quán ăn / cà phê / shop / spa / gym (+ ảnh người review nếu có), tên, địa chỉ, ý tưởng và điể…",
+   "kb": 7
+  },
+  {
+   "k": "flow-review-thoi-trang",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa ảnh người mẫu/KOC + ảnh sản phẩm thời trang + thông tin sản phẩm trong Claude → Claude tự chạy công cụ \"KOC FASHION – AI VIDEO STUDIO\"…",
+   "kb": 8
+  },
+  {
+   "k": "flow-video-nhan-hieu",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Người dùng đưa ảnh chân dung người xây nhân hiệu (CEO/chuyên gia/KOL) + chủ đề/thông điệp trong Claude → Claude tự chạy công cụ \"BRANDUP STUDIO\" trên…",
+   "kb": 8
+  },
+  {
+   "k": "me-bim-cho-que",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo prompt Veo3 cho kênh affiliate mẹ & bé \"Mẹ Bỉm Chợ Quê\" theo công thức viral \"Hyper-Authentic Rural Vietnamese\" - bao phủ 10 ngành hàng (bỉm, sữa…",
+   "kb": 65
+  },
+  {
+   "k": "nguoi-noi-dao-ly-veo3",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video viral kiểu \\\"Người Nói Đạo Lý\\\" bằng Veo3 — nhân vật và cảnh vật vẽ bằng phấn màu (colored chalk art) trên nền đen, phong cách từn…",
+   "kb": 6
+  },
+  {
+   "k": "ong-ban-sua-veo3",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo prompt Veo3 cho kênh affiliate sữa công thức \"Ông Bán Gạo Bán Sữa\" theo công thức viral \"Hyper-Authentic Rural Vietnamese\". Output gồm 2 prompt c…",
+   "kb": 38
+  },
+  {
+   "k": "tho-trang-nau-an-veo3",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo bộ prompt Veo 3 (ảnh keyframe + video) cho series video nấu ăn faceless với nhân vật cố định thỏ trắng \"Bông\" đội nón lá, phong cách 3D Pixar, bố…",
+   "kb": 28
+  },
+  {
+   "k": "tieng-anh-tre-em-veo3",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo kịch bản video hoạt hình dạy tiếng Anh cho trẻ em Việt Nam (4-10 tuổi) bằng Veo 3 — mascot Teacher Sunny / Bear Buddy dạy từ vựng & câu giao tiếp…",
+   "kb": 61
+  },
+  {
+   "k": "veo3-tra-an-nhien",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Sinh kịch bản video TikTok/Reels viral cho thương hiệu trà sức khỏe (Trà An Nhiên, trà thảo mộc, trà detox, trà ngủ ngon, trà giảm cân) theo nhân vật…",
+   "kb": 33
+  },
+  {
+   "k": "video-nhan-hieu-google-flow",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Sản xuất video nhân hiệu nói chuyện đạo lý (gia đình, hôn nhân, cha mẹ con cái) bằng Google Flow từ ảnh nhân vật, rồi ghép các cảnh thành 1 video hoà…",
+   "kb": 3
+  },
+  {
+   "k": "yen-mach-veo3-animation",
+   "nhom": "Sản xuất video Flow",
+   "loai": "skill",
+   "mo": "Tạo bộ kịch bản + prompt Veo 3 cho video animation 2D kiểu Pixar mini về sản phẩm yến mạch (TikTok/Reels dọc 9:16, 15-30s). Output 3 phần (1) bảng st…",
+   "kb": 17
+  },
+  {
+   "k": "giang-blog-image",
+   "nhom": "Thiết kế ảnh (chuẩn Giang)",
+   "loai": "skill",
+   "mo": "Tạo ảnh featured và ảnh minh họa bài blog SEO đúng phong cách giang-mentor.example.com (AI, công nghệ, tương lai, nền navy neon xanh, chữ tiêu đề tiế…",
+   "kb": 19
+  },
+  {
+   "k": "abs-sales-agent",
+   "nhom": "Tư vấn bán hàng (ABS)",
+   "loai": "skill",
+   "mo": "Agent tư vấn bán hàng chuyên sâu cho chương trình AI BUSINESS SYSTEM (aibusinesssystem.giang.example.com) của Giang / GIANG Academy. Dùng skill này B…",
+   "kb": 15
+  },
+  {
+   "k": "lead-hunter-qualifier",
+   "nhom": "Tư vấn bán hàng (ABS)",
+   "loai": "skill",
+   "mo": "Sàng lọc và chấm điểm khách hàng tiềm năng (lead) cho công ty đào tạo AI dành cho chủ doanh nghiệp, chủ hộ kinh doanh và quản lý. Chấm theo 4 tiêu ch…",
+   "kb": 6
+  },
+  {
+   "k": "lead-qualifier-giang",
+   "nhom": "Tư vấn bán hàng (ABS)",
+   "loai": "skill",
+   "mo": "Sàng lọc và đánh giá chất lượng lead cho GIANG Academy và chương trình AI BUSINESS SYSTEM. Dùng skill này BẤT CỨ KHI NÀO có thông tin lead cần xét du…",
+   "kb": 14
+  },
+  {
+   "k": "objection-handler-ai-sales",
+   "nhom": "Tư vấn bán hàng (ABS)",
+   "loai": "skill",
+   "mo": "Chuyên gia xử lý phản đối bán hàng AI cho chủ doanh nghiệp / CEO / founder. Dùng skill này BẤT CỨ KHI NÀO người dùng: - Cần xử lý câu phản đối của kh…",
+   "kb": 14
+  },
+  {
+   "k": "telesales-ai-chu-doanh-nghiep",
+   "nhom": "Tư vấn bán hàng (ABS)",
+   "loai": "skill",
+   "mo": "Tạo kịch bản telesales (gọi điện tư vấn) chuẩn 5 phần để bán chương trình đào tạo AI cho chủ doanh nghiệp, CEO, founder. Kịch bản BÁM SÁT thông tin s…",
+   "kb": 15
+  }
+ ],
+ "luat": [
+  {
+   "ten": "Giảm ngân sách CPA cao",
+   "loai": "budget",
+   "tt": "paused",
+   "che": "dry_run",
+   "dk": [
+    "CPA 3d > CPA mục tiêu × 1.5"
+   ],
+   "pct": -20,
+   "tran": 20000000,
+   "chi": 1000000
+  },
+  {
+   "ten": "Tăng ngân sách ads thắng",
+   "loai": "budget",
+   "tt": "paused",
+   "che": "dry_run",
+   "dk": [
+    "CPA hôm nay < CPA mục tiêu × 0.9, 3 ngày liền"
+   ],
+   "pct": 20,
+   "tran": 15000000,
+   "chi": 500000
+  },
+  {
+   "ten": "Tắt ads lỗ",
+   "loai": "auto_off",
+   "tt": "paused",
+   "che": "dry_run",
+   "dk": [
+    "SPEND hôm nay > 1500000",
+    "RESULTS hôm nay == 0"
+   ],
+   "pct": 0,
+   "tran": 0,
+   "chi": 1000000
+  }
+ ],
+ "kenh": [
+  {
+   "nen": "facebook",
+   "loai": "page",
+   "ten": "GIANG Academy"
+  },
+  {
+   "nen": "instagram",
+   "loai": "business",
+   "ten": "@giangacademy"
+  },
+  {
+   "nen": "tiktok",
+   "loai": "business",
+   "ten": "@giangmentor"
+  },
+  {
+   "nen": "zalo",
+   "loai": "oa",
+   "ten": "Zalo OA GIANG Academy"
+  },
+  {
+   "nen": "website",
+   "loai": "blog",
+   "ten": "giang.example.com/blog"
+  }
+ ],
+ "nenTang": [
+  {
+   "k": "meta",
+   "ten": "Facebook",
+   "nhom": "ads",
+   "mau": "#1877F2",
+   "mo": "Meta Ads + Fanpage: kéo chỉ số, bật/tắt ads, đổi ngân sách, tạo ads từ bài viết.",
+   "kn": [
+    "Tài khoản quảng cáo",
+    "Fanpage",
+    "Insight",
+    "Bật/tắt ads",
+    "Ngân sách",
+    "Tạo ads từ bài"
+   ]
+  },
+  {
+   "k": "tiktok",
+   "ten": "TikTok",
+   "nhom": "ads",
+   "mau": "#111111",
+   "mo": "TikTok Ads (Business API): kéo chỉ số, bật/tắt ads, đổi ngân sách nhóm quảng cáo.",
+   "kn": [
+    "Advertiser",
+    "Insight",
+    "Bật/tắt ads",
+    "Ngân sách"
+   ]
+  },
+  {
+   "k": "tiktok_post",
+   "ten": "TikTok (đăng video)",
+   "nhom": "messaging",
+   "mau": "#111111",
+   "mo": "Đăng video lên kênh TikTok hoặc gửi bản nháp vào hộp thư TikTok (Content Posting API). Nên kết nối bằng nút đăng nhập ở trang Kênh đăng.",
+   "kn": [
+    "Gửi bản nháp",
+    "Đăng video",
+    "Số liệu video"
+   ]
+  },
+  {
+   "k": "google_ads",
+   "ten": "Google Ads",
+   "nhom": "ads",
+   "mau": "#FBBC04",
+   "mo": "Google Ads API (theo ads-os): kéo chỉ số chiến dịch, bật/tắt chiến dịch, đổi ngân sách ngày. Kết nối bằng service account — không cần đăng nhập Google.",
+   "kn": [
+    "Tài khoản + MCC",
+    "Chỉ số chiến dịch",
+    "Bật/tắt chiến dịch",
+    "Ngân sách"
+   ]
+  },
+  {
+   "k": "sheets",
+   "ten": "Google Sheets",
+   "nhom": "data",
+   "mau": "#0F9D58",
+   "mo": "Ghi chỉ số quảng cáo vào Google Sheets theo lịch (cấu hình 'Kéo chỉ số').",
+   "kn": [
+    "Ghi đè / nối dòng",
+    "Tự tạo tab"
+   ]
+  },
+  {
+   "k": "search_console",
+   "ten": "Google Search Console",
+   "nhom": "data",
+   "mau": "#4285F4",
+   "mo": "Lấy chỉ số SEO của website từ Google Search Console: lượt click, lượt hiển thị, CTR, vị trí trung bình, từ khoá và trang top. Chỉ đọc.",
+   "kn": [
+    "Click / hiển thị",
+    "CTR + vị trí",
+    "Từ khoá top",
+    "Trang top"
+   ]
+  },
+  {
+   "k": "ga4",
+   "ten": "Google Analytics (GA4)",
+   "nhom": "data",
+   "mau": "#F9AB00",
+   "mo": "Lượng truy cập thật của website từ Google Analytics 4: phiên, người dùng, nguồn truy cập (Google, Facebook, trực tiếp…), trang được xem nhiều, tỉ lệ tương tác, sự kiện c…",
+   "kn": [
+    "Phiên / người dùng",
+    "Nguồn truy cập",
+    "Trang xem nhiều",
+    "Sự kiện chính",
+    "Chỉ đọc"
+   ]
+  },
+  {
+   "k": "telegram",
+   "ten": "Telegram",
+   "nhom": "messaging",
+   "mau": "#229ED9",
+   "mo": "Bot gửi cảnh báo tắt ads, đổi ngân sách, báo cáo sáng — và nhắn trực tiếp với trợ lý Ngân Nguyệt (Cài đặt → Ngân Nguyệt trên Telegram).",
+   "kn": [
+    "Cảnh báo",
+    "Báo cáo",
+    "Chat với Ngân Nguyệt"
+   ]
+  },
+  {
+   "k": "wordpress",
+   "ten": "Website (WordPress)",
+   "nhom": "messaging",
+   "mau": "#21759B",
+   "mo": "Đăng bài SEO lên website WordPress: tiêu đề, nội dung, ảnh trong bài (có alt), ảnh đại diện, mô tả ngắn, đường dẫn theo từ khoá.",
+   "kn": [
+    "Đăng bài SEO",
+    "Tải ảnh + alt",
+    "Ảnh đại diện",
+    "Bản nháp / công khai"
+   ]
+  },
+  {
+   "k": "zlcrm",
+   "ten": "ZL-CRM (Zalo)",
+   "nhom": "messaging",
+   "mau": "#0068FF",
+   "mo": "Nhiều nick Zalo cá nhân qua ZL-CRM: đọc hội thoại, chấm lead bằng Jev, follow-up khách im lặng.",
+   "kn": [
+    "Hội thoại Zalo",
+    "Follow-up",
+    "Gửi tin qua nick"
+   ]
+  },
+  {
+   "k": "resend",
+   "ten": "Email (Resend)",
+   "nhom": "messaging",
+   "mau": "#0F172A",
+   "mo": "Gửi email thật qua Resend: chiến dịch, chuỗi tự động, thư giao dịch. Theo dõi giao/mở/click, tự loại bounce & khiếu nại, link hủy nhận một chạm.",
+   "kn": [
+    "Gửi email",
+    "Chiến dịch",
+    "Chuỗi tự động",
+    "Theo dõi mở/click",
+    "Hủy nhận một chạm",
+    "Tự bảo vệ uy tín"
+   ]
+  },
+  {
+   "k": "ai",
+   "ten": "AI",
+   "nhom": "ai",
+   "mau": "#7C3AED",
+   "mo": "Claude CLI, tài khoản ChatGPT qua Codex CLI và Jev System One — chọn hồ sơ tại Kết nối AI.",
+   "kn": [
+    "Claude CLI",
+    "ChatGPT / Codex CLI",
+    "Nhiều hồ sơ ChatGPT",
+    "Jev"
+   ]
+  },
+  {
+   "k": "pancake",
+   "ten": "Pancake",
+   "nhom": "commerce",
+   "mau": "#1DA1F2",
+   "mo": "Pancake POS: đơn hàng, khách hàng để đo doanh thu từ ads.",
+   "kn": [
+    "Đơn hàng",
+    "Shop"
+   ]
+  },
+  {
+   "k": "nhanh",
+   "ten": "Nhanh.vn",
+   "nhom": "commerce",
+   "mau": "#E11D48",
+   "mo": "Nhanh.vn: đơn hàng & sản phẩm (API v2, bản beta).",
+   "kn": [
+    "Đơn hàng",
+    "Sản phẩm"
+   ]
+  },
+  {
+   "k": "whitelist",
+   "ten": "Whitelist",
+   "nhom": "system",
+   "mau": "#F59E0B",
+   "mo": "Chỉ những tài khoản quảng cáo / Fanpage trong whitelist mới được tự động hoá tác động.",
+   "kn": []
+  },
+  {
+   "k": "bigquery",
+   "ten": "BigQuery",
+   "nhom": "data",
+   "mau": "#4285F4",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  },
+  {
+   "k": "postgres",
+   "ten": "PostgreSQL",
+   "nhom": "data",
+   "mau": "#336791",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  },
+  {
+   "k": "sapo",
+   "ten": "Sapo",
+   "nhom": "data",
+   "mau": "#16A34A",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  },
+  {
+   "k": "haravan",
+   "ten": "Haravan",
+   "nhom": "data",
+   "mau": "#1E40AF",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  },
+  {
+   "k": "kiotviet",
+   "ten": "KiotViet",
+   "nhom": "data",
+   "mau": "#0EA5E9",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  },
+  {
+   "k": "bitrix24",
+   "ten": "Bitrix24",
+   "nhom": "data",
+   "mau": "#2FC6F6",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  },
+  {
+   "k": "zalo",
+   "ten": "Zalo OA (chính thức)",
+   "nhom": "data",
+   "mau": "#0068FF",
+   "mo": "Sắp ra mắt",
+   "kn": []
+  }
+ ],
+ "jev": [
+  {
+   "k": "chat.turn",
+   "ten": "Định tuyến tin nhắn (9 câu hỏi/lượt)"
+  },
+  {
+   "k": "chat.guard",
+   "ten": "Guardrail câu trả lời bot"
+  },
+  {
+   "k": "rag.select",
+   "ten": "Chọn đoạn tri thức cho RAG"
+  },
+  {
+   "k": "review.content",
+   "ten": "Review Agent chấm nội dung"
+  },
+  {
+   "k": "comments.classify",
+   "ten": "Phân loại bình luận"
+  },
+  {
+   "k": "post.fit",
+   "ten": "Độ khớp bài – mục tiêu"
+  },
+  {
+   "k": "feedback.rejection",
+   "ten": "Phân loại lý do CEO từ chối"
+  }
+ ],
+ "buoc": [
+  {
+   "n": 1,
+   "k": "dna",
+   "ten": "Nhập DNA & mục tiêu"
+  },
+  {
+   "n": 2,
+   "k": "research",
+   "ten": "Nghiên cứu thị trường"
+  },
+  {
+   "n": 3,
+   "k": "strategy",
+   "ten": "Chiến lược marketing"
+  },
+  {
+   "n": 4,
+   "k": "content",
+   "ten": "Tạo nội dung & kịch bản"
+  },
+  {
+   "n": 5,
+   "k": "publish",
+   "ten": "Đăng bài"
+  },
+  {
+   "n": 6,
+   "k": "ads",
+   "ten": "Chạy quảng cáo & quét bài"
+  },
+  {
+   "n": 7,
+   "k": "analytics",
+   "ten": "Đo lường"
+  },
+  {
+   "n": 8,
+   "k": "chat",
+   "ten": "Chat & follow-up"
+  },
+  {
+   "n": 9,
+   "k": "feedback",
+   "ten": "Feedback loop"
+  }
+ ],
+ "mucTieuNam": 50000000000,
+ "dna": {
+  "cty": "GIANG Group",
+  "brand": "GIANG Academy · Giang Agentic AI",
+  "nganh": "Đào tạo kinh doanh thực chiến, Ứng dụng AI & Hệ thống Agentic AI cho doanh nghiệp",
+  "slogan": "Thắp lửa hoài bão",
+  "dinhVi": "Hệ sinh thái đào tạo kinh doanh thực chiến (GIANG Academy), cố vấn tăng trưởng (Scale Mentor Giang) và nền tảng tự động hóa đa tác nhân (Giang Agentic AI) giúp chủ doanh nghiệp SME và người kinh doanh Việt Nam làm chủ công nghệ AI, xây dựng hệ thống marketing - bán hàng - vận hành tự động và bứt phá doanh thu bền vững.",
+  "suMenh": "Thắp lửa hoài bão: chuyển hóa con người, kết nối cộng đồng doanh nhân Giang (Phúc đức làm gốc, trí tuệ dẫn đường) và giúp doanh nghiệp Việt vận hành tinh gọn bằng hệ thống + Agentic AI thay vì phụ thuộc cảm tính.",
+  "khach": [
+   {
+    "ten": "Chủ doanh nghiệp / CEO / Founder SME (doanh thu 3 đến 100 tỷ)",
+    "dau": [
+     "Làm việc như trâu mà doanh nghiệp vẫn đứng im, mọi quyết định đều quay về bàn CEO",
+     "Phụ thuộc vào một vài nhân sự ngôi sao, tuyển thêm người nhưng doanh thu không tăng",
+     "Chi phí quảng cáo và marketing ngày càng đắt đỏ nhưng tỷ lệ chuyển đổi thấp",
+     "Mua nhiều công cụ AI rời rạc nhưng đội ngũ không biết gắn vào quy trình thực tế"
+    ],
+    "muon": [
+     "Xây dựng doanh nghiệp vận hành tự động bằng hệ thống quy trình và Đội ngũ Agentic AI",
+     "Giảm sự phụ thuộc vào con người, tối ưu hiệu suất làm việc gấp nhiều lần cho từng phòng ban",
+     "Tăng trưởng doanh thu và lợi nhuận bền vững, giải phóng thời gian cho lãnh đạo"
+    ]
+   },
+   {
+    "ten": "Người kinh doanh online / Nhà bán hàng / Affiliate / Đội ngũ Sales - Marketing",
+    "dau": [
+     "Tốn quá nhiều thời gian viết bài, quay dựng video nhưng ít lượt xem và không ra đơn",
+     "Phụ thuộc hoàn toàn vào tiền chạy quảng cáo, ngừng chạy là ngừng có khách",
+     "Tư vấn và chốt đơn theo cảm tính, bỏ sót khách hàng tiềm năng vì thiếu kịch bản follow-up"
+    ],
+    "muon": [
+     "Tạo nguồn traffic tự nhiên đa nền tảng mỗi ngày bằng AI mà không phụ thuộc quảng cáo",
+     "Sản xuất nội dung, kịch bản và video bán hàng nhanh chóng với hệ thống AI tự động",
+     "Xây dựng cỗ máy bán hàng và tiếp thị liên kết tạo dòng tiền đều đặn"
+    ]
+   },
+   {
+    "ten": "Chuyên gia / Diễn giả / Nhà sáng lập xây dựng thương hiệu cá nhân (Personal Brand)",
+    "dau": [
+     "Không duy trì được tần suất đăng bài đa kênh vì bận việc chuyên môn",
+     "Chưa định vị rõ chân dung nhân hiệu nên chưa chuyển đổi được uy tín thành doanh số",
+     "Chưa biết cách dùng AI nhân bản giọng văn, tri thức và hình ảnh của chính mình"
+    ],
+    "muon": [
+     "Xây dựng thương hiệu cá nhân uy tín đa nền tảng để khách hàng chủ động tìm đến",
+     "Sở hữu Siêu Trợ Lý Nhân Hiệu AI và hệ thống nội dung tự động mang đậm dấu ấn cá nhân",
+     "Đóng gói tri thức thành sản phẩm số, khóa học, dịch vụ giá trị cao"
+    ]
+   }
+  ],
+  "giong": [
+   "Thực chiến",
+   "Thẳng thắn",
+   "Đời thường",
+   "Có số liệu",
+   "Truyền lửa hoài bão"
+  ],
+  "nen": [
+   "Vào thẳng nỗi đau hoặc bài toán vận hành thực tế của chủ doanh nghiệp ngay câu đầu tiên",
+   "Viết câu ngắn, dứt khoát, chia bước rõ ràng (1-2-3) để người đọc làm theo được ngay",
+   "Dẫn chứng bằng số liệu thật, câu chuyện thật đã được xác nhận",
+   "Nhấn mạnh triết lý: Lựa chọn đúng quan trọng hơn nỗ lực; AI không thay thế bạn, người biết dùng AI sẽ thay thế bạn"
+  ],
+  "cam": [
+   "làm giàu nhanh",
+   "cam kết thu nhập",
+   "đảm bảo thu nhập",
+   "cam kết kết quả",
+   "đảm bảo doanh thu",
+   "chắc chắn ra đơn",
+   "chắc chắn thành công",
+   "100% thành công",
+   "hoàn tiền nếu không",
+   "không làm cũng có tiền"
+  ],
+  "mo": [
+   "Tặng miễn phí Bộ 1000+ công cụ AI chọn lọc và khóa học nền tảng AI Plus 5 buổi cho học viên mới",
+   "Ưu đãi đặc biệt: Giảm đến 30% học phí khi đăng ký sớm các khóa học AI tại GIANG Academy",
+   "Tư vấn lộ trình ứng dụng AI 1-1 miễn phí trong 24 giờ cùng chuyên viên GIANG Academy",
+   "Đồng hành lâu dài trong Cộng đồng Doanh nhân GIANG"
+  ],
+  "qua": "Quà tặng Bộ 1000+ công cụ AI chọn lọc cho Marketing, Bán hàng, Vận hành & Khóa học AI Plus miễn phí 5 buổi",
+  "cta": "Để lại thông tin để nhận Bộ 1000+ công cụ AI miễn phí và được chuyên viên tư vấn lộ trình kèm ưu đãi đến 30% học phí",
+  "khac": [
+   "Thực chiến 100%, học để làm được ngay: có công cụ và quy trình mang về dùng trong doanh nghiệp",
+   "Hệ sinh thái khép kín hiếm có tại Việt Nam: từ Đào tạo thực chiến (GIANG Academy), Cố vấn chiến lược (Scale Mentor Giang), Đào tạo Inhouse theo phòng…",
+   "Ứng dụng Agentic AI giải quyết tận gốc bài toán vận hành SME Việt: không chỉ dạy dùng công cụ rời rạc mà trao cả hệ thống 18+ AI Agent tự động hóa ng…",
+   "Triết lý kinh doanh bền vững: Lựa chọn đúng quan trọng hơn nỗ lực; Đạo kinh doanh Giang lấy Phúc đức làm gốc, Trí tuệ dẫn đường"
+  ],
+  "sp": [
+   {
+    "k": "ai-business-system",
+    "ten": "AI Business System",
+    "mo": "Chương trình đào tạo thực chiến 3 ngày giúp CEO và chủ doanh nghiệp làm chủ tư duy, chiến lược và công cụ AI để giảm việc lặp lại, xây dựng doanh nghiệp vận hà…"
+   },
+   {
+    "k": "brand-up",
+    "ten": "BrandUP",
+    "mo": "Chương trình chuyên sâu xây dựng thương hiệu cá nhân đa nền tảng, biến chuyên môn và câu chuyện của bạn thành thương hiệu uy tín để khách hàng chủ động tìm đến."
+   },
+   {
+    "k": "ultimate-sales",
+    "ten": "Ultimate Sales",
+    "mo": "2 ngày xây dựng cỗ máy bán hàng không phụ thuộc may rủi: tạo nguồn khách liên tục, kịch bản tư vấn và xử lý từ chối, chốt đơn bằng quy trình và nhân bản người…"
+   },
+   {
+    "k": "scale-camp",
+    "ten": "Scale Camp",
+    "mo": "Chương trình huấn luyện tăng trưởng và mở rộng quy mô doanh nghiệp thực chiến cùng Scale Mentor Giang."
+   },
+   {
+    "k": "sieu-tro-ly-nhan-hieu",
+    "ten": "Siêu Trợ Lý Nhân Hiệu",
+    "mo": "Thiết lập hệ thống trợ lý AI chuyên biệt cho thương hiệu cá nhân, tự động hóa sáng tạo kịch bản, bài viết và video chuẩn giọng điệu chủ nhân."
+   },
+   {
+    "k": "giang-agentic-ai",
+    "ten": "Giang Agentic AI (Hệ điều hành Phòng Marketing & Bán hàng tự động bằng AI)",
+    "mo": "Hệ thống 18+ AI Agent tự chủ (Ngân Nguyệt, Hội đồng Agent đa mô hình Claude/GPT/Gemini/Grok, Strategy, Content, Video Flow/Remotion, SEO Web, Ads, Chat 24/7, F…"
+   },
+   {
+    "k": "dao-tao-inhouse-ai",
+    "ten": "Đào tạo Inhouse AI cho Doanh nghiệp",
+    "mo": "Chương trình thiết kế riêng theo ngành và bài toán từng doanh nghiệp: khảo sát quy trình, đào tạo từng phòng ban (Lãnh đạo, Marketing, Sales, Nhân sự, Vận hành…"
+   },
+   {
+    "k": "ai-scale-up-coaching",
+    "ten": "AI Scale Up Coaching (Coaching 90 ngày)",
+    "mo": "Chương trình Coaching đồng hành 90 ngày cho doanh nghiệp: tăng trưởng traffic khách hàng và xây dựng hệ thống marketing tự động tinh gọn chỉ cần 1 người vận hà…"
+   },
+   {
+    "k": "ai-super-traffic",
+    "ten": "Online AI Super Traffic",
+    "mo": "Khóa học trực tuyến giúp tạo lượt truy cập và lượt xem tự nhiên đa nền tảng mỗi ngày bằng AI mà không phụ thuộc vào ngân sách quảng cáo."
+   },
+   {
+    "k": "ai-super-builder",
+    "ten": "Online AI Super Builder",
+    "mo": "Làm chủ công cụ AI để dựng sản phẩm số, landing page, website, ứng dụng và hệ thống marketing kéo khách hàng bền vững."
+   },
+   {
+    "k": "ai-affiliate-systems",
+    "ten": "Online AI Affiliate Systems",
+    "mo": "Xây dựng hệ thống tiếp thị liên kết (Affiliate) vận hành bằng AI từ khâu nghiên cứu sản phẩm, sản xuất nội dung video/bài viết đến tối ưu chuyển đổi."
+   },
+   {
+    "k": "ai-plus",
+    "ten": "AI Plus (Khóa học 5 buổi & Bộ 1000+ công cụ AI miễn phí)",
+    "mo": "Chương trình đào tạo AI nền tảng 5 buổi trực tuyến kết hợp quà tặng Bộ 1000+ công cụ AI chọn lọc cho marketing, bán hàng, nội dung và vận hành dành cho người m…"
+   },
+   {
+    "k": "doanh-nhan-giang",
+    "ten": "Cộng đồng Doanh nhân Giang (Mastermind)",
+    "mo": "Cộng đồng sinh hoạt dài hạn cùng thầy Giang theo tinh thần đạo kinh doanh: Tỉnh trước, tiền sau - Phúc đức làm gốc, trí tuệ dẫn đường; gồm Mastermind vận hành,…"
+   },
+   {
+    "k": "autovis",
+    "ten": "Autovis.ai (Nền tảng tạo Video AI thực chiến)",
+    "mo": "Công cụ SaaS tạo video AI bán hàng và xây kênh: AI KOL, AI review sản phẩm, nhân bản hình ảnh và giọng nói tự động."
+   },
+   {
+    "k": "remin",
+    "ten": "Remin.ai (Trợ lý ghi âm & biên bản họp AI)",
+    "mo": "Ứng dụng ghi âm cuộc họp thông minh, tự động chuyển giọng nói thành văn bản, tóm tắt insight và giao việc cho đội ngũ."
+   }
+  ],
+  "cho": [
+   "Pháp nhân, MST, hotline, địa chỉ, website của GIANG",
+   "Số học viên, số doanh nghiệp, số năm kinh nghiệm: chưa có thì không nêu",
+   "Danh mục khóa học, giá và link: đang là dữ liệu mẫu",
+   "Autovis.ai, Remin.ai: là thương hiệu riêng, chỉ giữ nếu GIANG có quyền bán"
+  ]
+ },
+ "laiTuDong": {
+  "bat": false,
+  "nhip": 3,
+  "dangNgay": [
+   {
+    "platform": "facebook",
+    "postsPerDay": 1
+   }
+  ],
+  "video": "suggest",
+  "kiemDuyet": true,
+  "toiDaMucTieu": 3,
+  "telegram": true,
+  "viral": {
+   "enabled": true,
+   "multiple": 2,
+   "minViews": 500,
+   "winners": 2,
+   "seriesSize": 10,
+   "minCohort": 5,
+   "minAgeHours": 24
+  }
+ },
+ "ai": {
+  "nha": "claude_cli",
+  "model": {
+   "small": "claude-haiku-5-5",
+   "medium": "claude-sonnet-5-5",
+   "large": "claude-opus-5-5"
+  },
+  "suy": "medium"
+ },
+ "mcp": [
+  {
+   "nen": "meta",
+   "ten": "Meta Ads",
+   "mo": "Quản lý chiến dịch, nhóm quảng cáo, quảng cáo và xem báo cáo.",
+   "quyen": [
+    "Xem",
+    "Sửa",
+    "Tạo",
+    "Xem Insight",
+    "Xem Page"
+   ]
+  },
+  {
+   "nen": "pancake",
+   "ten": "Pancake POS",
+   "mo": "Quản lý sản phẩm, đơn hàng và dữ liệu bán hàng.",
+   "quyen": [
+    "Xem",
+    "Sửa"
+   ]
+  },
+  {
+   "nen": "nhanh",
+   "ten": "Nhanh.vn",
+   "mo": "Quản lý sản phẩm, tồn kho và đơn hàng.",
+   "quyen": [
+    "Xem",
+    "Sửa",
+    "Tạo"
+   ]
+  },
+  {
+   "nen": "tiktok",
+   "ten": "TikTok Ads",
+   "mo": "Quản lý chiến dịch, nhóm quảng cáo, quảng cáo.",
+   "quyen": [
+    "Xem",
+    "Sửa"
+   ]
+  },
+  {
+   "nen": "email",
+   "ten": "Email",
+   "mo": "Liên hệ, chiến dịch, chuỗi email và số liệu gửi.",
+   "quyen": [
+    "Xem",
+    "Sửa"
+   ]
+  },
+  {
+   "nen": "agentic",
+   "ten": "Agentic AI",
+   "mo": "Bài viết, hội thoại, mục chờ duyệt và luồng/rule của hệ thống.",
+   "quyen": [
+    "Xem",
+    "Chạy thử"
+   ]
+  }
+ ],
+ "nao": [
+  {
+   "ten": "1. Tổng quan",
+   "mo": "Bảng điều hành, tiến độ mục tiêu năm, việc chờ Sếp quyết. Hệ thống tự cập nhật."
+  },
+  {
+   "ten": "2. Hộp thư",
+   "mo": "Hộp thư: mọi thứ kéo/dán vào nằm ở đây trước, phân loại sau."
+  },
+  {
+   "ten": "3. Nhật ký vận hành",
+   "mo": "Nhật ký vận hành: Ngày (tự ghi việc các agent đã làm) · Tuần · Tháng (tự tổng kết)."
+  },
+  {
+   "ten": "4. Mục tiêu & kế hoạch",
+   "mo": "Mục tiêu & kế hoạch: OKR, kế hoạch tháng/quý, ngân sách, nhắc việc (ghi chú có `due:` được nhắc đúng giờ)."
+  },
+  {
+   "ten": "5. Thương hiệu & DNA",
+   "mo": "Thương hiệu & DNA: định vị, sản phẩm, ưu đãi, giọng nói, claim bị cấm."
+  },
+  {
+   "ten": "6. Khách hàng & thị trường",
+   "mo": "Khách hàng & thị trường: chân dung khách, insight & nỗi đau, hồ sơ đối thủ, nghiên cứu thị trường."
+  },
+  {
+   "ten": "7. Chiến dịch",
+   "mo": "Chiến dịch: mỗi chiến dịch một thư mục — brief → nghiên cứu → chiến lược → kết quả."
+  },
+  {
+   "ten": "8. Nội dung",
+   "mo": "Nội dung: bài viết đa kênh, bài SEO, lịch đăng, thư viện bài thắng."
+  },
+  {
+   "ten": "9. Video",
+   "mo": "Video: kịch bản → video Flow → bản hoàn thiện + caption; kho hook, video viral tham khảo, video thắng."
+  },
+  {
+   "ten": "10. Quảng cáo",
+   "mo": "Quảng cáo: báo cáo Ads, quyết định scale/tắt & lý do, mẫu quảng cáo."
+  },
+  {
+   "ten": "11. Bán hàng & chăm sóc",
+   "mo": "Bán hàng & chăm sóc: lead nóng, hội thoại đáng chú ý, follow-up Zalo, kịch bản chốt, xử lý từ chối."
+  },
+  {
+   "ten": "12. Review & kiểm duyệt",
+   "mo": "Review & kiểm duyệt: mục bị chặn & lý do, lỗi hay gặp, bộ tiêu chí chấm."
+  },
+  {
+   "ten": "13. Feedback loop",
+   "mo": "Feedback loop: bài học hệ thống rút ra, lý do Sếp từ chối, đề xuất thay đổi, thử nghiệm A/B, góp ý cho Ngân Nguyệt — các agent đọc trước kh…"
+  },
+  {
+   "ten": "14. Số liệu & báo cáo",
+   "mo": "Số liệu & báo cáo: KPI, phễu bài → quảng cáo → hội thoại → đơn, dữ liệu thô."
+  },
+  {
+   "ten": "15. Tri thức",
+   "mo": "Tri thức: sản phẩm, chính sách, FAQ — Chat Agent dùng để trả lời khách, Content Agent dùng để viết."
+  },
+  {
+   "ten": "16. Sổ tay quy trình",
+   "mo": "Sổ tay quy trình: kỹ năng (skill) của từng nhân viên AI, SOP, thuật ngữ, mẫu ghi chú."
+  },
+  {
+   "ten": "17. Đội AI",
+   "mo": "Đội AI: hồ sơ từng agent và Ngân Nguyệt — vai trò, quyền, việc gần đây (tự cập nhật)."
+  },
+  {
+   "ten": "18. Ý tưởng & hội thoại",
+   "mo": "Ý tưởng của Sếp và hội thoại với Ngân Nguyệt."
+  },
+  {
+   "ten": "19. Lưu trữ",
+   "mo": "Lưu trữ: những gì đã xong / không dùng nữa."
+  },
+  {
+   "ten": "20. Tệp & hình ảnh",
+   "mo": "Tệp & hình ảnh kéo/dán vào, logo, tài nguyên thương hiệu."
+  }
+ ],
+ "soGhiChu": 194
+}
